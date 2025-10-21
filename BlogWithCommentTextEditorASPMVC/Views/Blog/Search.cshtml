@@ -1,0 +1,38 @@
+﻿@model List<SearchBlogPostViewModel>
+
+@section Styles{
+    <link href="~/css/search.css" rel="stylesheet" />
+}
+
+@if(Model.Any())
+{
+    <!-- Results Found -->
+    <div class="results-grid">
+
+        @foreach (var post in Model)
+        {
+            <article class="result-card card">
+                <a asp-controller="Blog" asp-action="Details" asp-route-id="@post.Id"><img src="@post.ImageThumbnail" alt="@post.Title"></a>
+                <div class="card-body">
+                    <a asp-controller="Blog" asp-action="Details" asp-route-id="@post.Id" class="h5 d-block mb-2 text-decoration-none text-dark fw-bold">@post.Title</a>
+                    <div class="text-muted small">
+                        <i class="bi bi-person me-1"></i> @post.AuthorName &nbsp; | &nbsp;
+                        <i class="bi bi-calendar-event me-1"></i> @post.CreatedAt.ToLongDateString()
+                    </div>
+                </div>
+            </article>
+        }
+
+    </div>
+}
+else
+{
+    <!-- No Results (show this instead if nothing found) -->
+    <div class="no-results">
+        <i class="bi bi-search fs-1 d-block mb-3"></i>
+        <h4>No results found</h4>
+        <p>Try adjusting your search or browse recent posts.</p>
+    </div>
+}
+
+

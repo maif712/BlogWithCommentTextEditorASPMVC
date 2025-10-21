@@ -1,0 +1,26 @@
+﻿@model List<IndexBlogPostViewModel>
+
+@if(Model.Any())
+{
+    <div class="blog-grid">
+
+        @foreach (var post in Model)
+        {
+            <article class="blog-card card">
+                <a asp-controller="Blog" asp-action="Details" asp-route-id="@post.Id"><img src="@post.ImageThumbnail" alt="@post.Title"></a>
+                <div class="card-body">
+                    <a asp-controller="Blog" asp-action="Details" asp-route-id="@post.Id" class="h5 d-block mb-2 text-decoration-none text-dark fw-bold">@post.Title</a>
+                    <div class="text-muted small">
+                        <i class="bi bi-person me-1"></i> @post.AuthorName &nbsp; | &nbsp;
+                        <i class="bi bi-calendar-event me-1"></i> @post.CreatedAt.ToLongDateString()
+                    </div>
+                </div>
+            </article>
+
+        }
+    </div>
+}
+else
+{
+    <h3>No Post yet!</h3>
+}

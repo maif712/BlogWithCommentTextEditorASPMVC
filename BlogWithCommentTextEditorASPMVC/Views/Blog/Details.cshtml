@@ -1,0 +1,84 @@
+﻿@model BlogPostDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.SingleBlogPostDto.Title;
+}
+
+<div class="container my-5">
+
+    <!-- Blog Post -->
+    <article class="mb-5">
+        <h1 class="fw-bold mb-3">@Model.SingleBlogPostDto.Title</h1>
+        <div class="text-muted mb-3">
+            <i class="bi bi-person me-1"></i> @Model.SingleBlogPostDto.AuthorName &nbsp; | &nbsp;
+            <i class="bi bi-calendar-event me-1"></i> @Model.SingleBlogPostDto.CreatedAt.ToString("MMMM dd, yyyy")
+        </div>
+        <div class="blog-post-content fs-6 lh-lg">
+            @Html.Raw(Model.SingleBlogPostDto.Content) <!-- Quill HTML -->
+        </div>
+    </article>
+
+    <hr />
+
+    <!-- Comments Section -->
+    <section class="mb-5">
+        <h4 class="mb-4">Comments (@Model.SingleBlogPostDto.CommentDetailsDto.Count)</h4>
+
+        @if (Model.SingleBlogPostDto.CommentDetailsDto.Any())
+        {
+            <div class="list-group">
+                @foreach (var comment in Model.SingleBlogPostDto.CommentDetailsDto)
+                {
+                    <div class="list-group-item mb-3 border rounded-3 shadow-sm">
+                        <div class="d-flex justify-content-between">
+                            <strong>@comment.AuthorName</strong>
+                            <small class="text-muted">@comment.CreatedAt.ToString("MMM dd, yyyy HH:mm")</small>
+                        </div>
+                        <p class="mt-2 mb-0">@comment.Text</p>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted fst-italic">No comments yet. Be the first to comment!</p>
+        }
+    </section>
+
+    <hr />
+
+    <!-- Add Comment Form -->
+    @if(User.Identity?.IsAuthenticated ?? false)
+    {
+        <section>
+            <h4 class="mb-3">Leave a Comment</h4>
+
+            <form asp-controller="Blog" asp-action="AddComment" method="post" class="card shadow-sm border-0 rounded-3 p-4">
+                @* Hidden field for the post Id *@
+                <input type="hidden" name="BlogPostId" value="@Model.SingleBlogPostDto.Id" />
+
+                <div class="mb-3">
+                    <label for="AuthorName" class="form-label">Your Name</label>
+                    <input type="text" class="form-control" id="AuthorName" name="AuthorName" maxlength="100" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Text" class="form-label">Comment</label>
+                    <textarea class="form-control" id="Text" name="Text" rows="4" maxlength="1000" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-chat-dots me-1"></i> Submit Comment
+                </button>
+            </form>
+        </section>
+    }
+    else {
+        <p class="text-muted fst-italic">Please <a asp-controller="Account" asp-action="Login">log in</a> to leave a comment.</p>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
