@@ -159,7 +159,7 @@ namespace BlogWithCommentTextEditorASPMVC.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(EditBlogDtoPost dto, IFormFile file)
+        public async Task<IActionResult> Edit(EditBlogDtoPost dto, IFormFile? file)
         {
             if (!ModelState.IsValid)
             {
